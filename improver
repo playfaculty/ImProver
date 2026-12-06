@@ -1,3 +1,24 @@
-#!/usr/bin/env python
-from improver_cli import cli
-cli()
+#!/usr/bin/env python3
+"""Launch the Lean 4.36 proof optimizer or ethPQ artifact lint checks."""
+
+import argparse
+import os
+from pathlib import Path
+import sys
+
+root = Path(__file__).resolve().parent
+commands = {
+    "optimize": ("Compare verified proof rewrites", root / "scripts/optimize_lean.py"),
+    "lint": ("Check an ethPQ proof artifact and report style suggestions", root / "examples/custody/lint/run.py"),
+}
+if sys.argv[1:2] and sys.argv[1] in commands:
+    script = commands[sys.argv[1]][1]
+    os.execv(sys.executable, [sys.executable, str(script), *sys.argv[2:]])
+parser = argparse.ArgumentParser(description=__doc__)
+sub = parser.add_subparsers(dest="command")
+for name, (description, _) in commands.items():
+    sub.add_parser(name, help=description)
+if len(sys.argv) == 1:
+    parser.print_help()
+else:
+    parser.parse_args()

@@ -32,23 +32,15 @@ def kind : Info → String
   | .ofDelabTermInfo      _ => "DelabTermInfo"
   | .ofChoiceInfo         _ => "ChoiceInfo"
   | .ofPartialTermInfo    _ => "PartialTermInfo"
+  | .ofErrorNameInfo        _ => "ErrorNameInfo"
+  | .ofChoiceResolutionInfo _ => "ChoiceResolutionInfo"
+  | .ofDocInfo              _ => "DocInfo"
+  | .ofDocElabInfo          _ => "DocElabInfo"
 
 /-- The `Syntax` for a `Lean.Elab.Info`, if there is one. -/
 def stx? : Info → Option Syntax
-  | .ofTacticInfo         info => info.stx
-  | .ofTermInfo           info => info.stx
-  | .ofCommandInfo        info => info.stx
-  | .ofMacroExpansionInfo info => info.stx
-  | .ofOptionInfo         info => info.stx
-  | .ofFieldInfo          info => info.stx
-  | .ofCompletionInfo     info => info.stx
-  | .ofUserWidgetInfo     info => info.stx
-  | .ofCustomInfo         info => info.stx
-  | .ofFVarAliasInfo      _    => none
-  | .ofFieldRedeclInfo    info => info.stx
-  | .ofDelabTermInfo      info => info.stx
-  | .ofChoiceInfo         info => info.stx
-  | .ofPartialTermInfo    info => info.stx
+  | .ofFVarAliasInfo _ => none
+  | i => some i.stx
 
 /-- Is the `Syntax` for this `Lean.Elab.Info` original, or synthetic? -/
 def isOriginal (i : Info) : Bool :=

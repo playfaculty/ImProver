@@ -1,0 +1,4 @@
+by
+  induction xs with
+  | nil => simp [total]
+  | cons _ xs ih => simp_all [total, Nat.add_mul, Nat.add_comm]

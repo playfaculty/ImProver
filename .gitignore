@@ -28,7 +28,9 @@ cotraining_data/
 prompts_old/
 __pycache__/
 *.out
-scripts/
+/scripts/*
+!/scripts/optimize_lean.py
+!/scripts/proof_generator.py
 train/
 rag/rag_test_set/
 rag/rag_train_set/
